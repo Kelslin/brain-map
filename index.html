@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroAtlas | Interactive Brain Region & Function Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>NeuroAtlas</h1>
+        <p class="subtitle">A calm, interactive guide to brain regions and everyday human experiences.</p>
+      </div>
+      <button type="button" id="about-btn" class="btn-secondary" aria-expanded="false" aria-controls="about-panel">
+        About &amp; Accessibility
+      </button>
+    </div>
+  </header>
+
+  <section id="about-panel" class="about-drawer" hidden aria-label="About NeuroAtlas">
+    <div class="container">
+      <h2>About This Project</h2>
+      <p>
+        NeuroAtlas is designed for calm, self-paced exploration. It avoids automatic animations, uses muted, low-glare colors to reduce visual fatigue, and supports full keyboard navigation.
+      </p>
+      <ul class="keyboard-guide">
+        <li><strong>Tab / Shift + Tab:</strong> Move between controls, brain regions, and scenario buttons.</li>
+        <li><strong>Enter or Space:</strong> Select a brain region or activate a scenario.</li>
+        <li><strong>Left / Right Arrow Keys:</strong> Switch between <em>Explore Regions</em> and <em>Everyday Scenarios</em> tabs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+    <!-- Mode Switcher (Accessible Tablist) -->
+    <section class="mode-controls" aria-label="Exploration Mode">
+      <div role="tablist" aria-label="Choose exploration mode" class="tablist">
+        <button
+          type="button"
+          role="tab"
+          id="tab-regions"
+          aria-selected="true"
+          aria-controls="panel-regions"
+          tabindex="0"
+          class="tab-btn"
+        >
+          1. Explore Individual Regions
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-scenarios"
+          aria-selected="false"
+          aria-controls="panel-scenarios"
+          tabindex="-1"
+          class="tab-btn"
+        >
+          2. Everyday Activities
+        </button>
+      </div>
+
+      <!-- Tab Panel 1: Region Quick-Select Pills (Alternative to clicking SVG directly) -->
+      <div id="panel-regions" role="tabpanel" aria-labelledby="tab-regions" class="tab-panel">
+        <p class="instruction-text">Select a region on the brain diagram below or choose from the list:</p>
+        <div class="pill-group" role="group" aria-label="Brain regions list">
+          <button type="button" class="pill-btn" data-region="frontal" aria-pressed="true">Frontal Lobe</button>
+          <button type="button" class="pill-btn" data-region="parietal" aria-pressed="false">Parietal Lobe</button>
+          <button type="button" class="pill-btn" data-region="temporal" aria-pressed="false">Temporal Lobe</button>
+          <button type="button" class="pill-btn" data-region="occipital" aria-pressed="false">Occipital Lobe</button>
+          <button type="button" class="pill-btn" data-region="limbic" aria-pressed="false">Limbic System</button>
+          <button type="button" class="pill-btn" data-region="cerebellum" aria-pressed="false">Cerebellum</button>
+        </div>
+      </div>
+
+      <!-- Tab Panel 2: Everyday Activity Scenarios -->
+      <div id="panel-scenarios" role="tabpanel" aria-labelledby="tab-scenarios" class="tab-panel" hidden>
+        <p class="instruction-text">Choose an everyday activity to see which brain regions work together:</p>
+        <div class="pill-group" role="group" aria-label="Everyday activity scenarios">
+          <button type="button" class="pill-btn scenario-btn" data-scenario="music" aria-pressed="false">
+            Playing a Musical Instrument
+          </button>
+          <button type="button" class="pill-btn scenario-btn" data-scenario="exam" aria-pressed="false">
+            Feeling Pre-Exam Anxiety
+          </button>
+          <button type="button" class="pill-btn scenario-btn" data-scenario="language" aria-pressed="false">
+            Learning a New Language
+          </button>
+          <button type="button" class="pill-btn scenario-btn" data-scenario="cooking" aria-pressed="false">
+            Cooking a Familiar Recipe
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <div class="explorer-grid">
+      <!-- Interactive SVG Map -->
+      <section class="map-card" aria-labelledby="map-heading">
+        <div class="map-header">
+          <h2 id="map-heading">Interactive Brain Map (Lateral View)</h2>
+          <button type="button" id="reset-btn" class="btn-text">Reset Selection</button>
+        </div>
+
+        <div class="svg-wrapper">
+          <svg
+            viewBox="0 0 600 460"
+            role="img"
+            aria-labelledby="svg-title svg-desc"
+            class="brain-svg"
+          >
+            <title id="svg-title">Interactive Lateral Diagram of the Human Brain</title>
+            <desc id="svg-desc">
+              A stylized side-view diagram divided into six selectable regions: Frontal Lobe, Parietal Lobe, Temporal Lobe, Occipital Lobe, Limbic System, and Cerebellum.
+            </desc>
+
+            <!-- Brain Stem (Decorative Context) -->
+            <path
+              d="M 315 335 L 330 425 L 368 425 L 355 335 Z"
+              class="brain-stem"
+              aria-hidden="true"
+            />
+
+            <!-- Frontal Lobe -->
+            <path
+              id="svg-frontal"
+              class="brain-region is-active"
+              data-region="frontal"
+              tabindex="0"
+              role="button"
+              aria-label="Frontal Lobe: Decision making, focus, and voluntary movement"
+              aria-pressed="true"
+              d="M 85 245 C 75 155, 145 75, 265 68 L 280 185 L 210 235 L 135 265 C 105 268, 88 260, 85 245 Z"
+            />
+
+            <!-- Parietal Lobe -->
+            <path
+              id="svg-parietal"
+              class="brain-region"
+              data-region="parietal"
+              tabindex="0"
+              role="button"
+              aria-label="Parietal Lobe: Touch, spatial awareness, and sensory integration"
+              aria-pressed="false"
+              d="M 265 68 C 365 65, 445 100, 480 165 L 395 215 L 280 185 Z"
+            />
+
+            <!-- Occipital Lobe -->
+            <path
+              id="svg-occipital"
+              class="brain-region"
+              data-region="occipital"
+              tabindex="0"
+              role="button"
+              aria-label="Occipital Lobe: Visual processing and pattern recognition"
+              aria-pressed="false"
+              d="M 480 165 C 520 210, 520 275, 470 310 L 395 280 L 395 215 Z"
+            />
+
+            <!-- Temporal Lobe -->
+            <path
+              id="svg-temporal"
+              class="brain-region"
+              data-region="temporal"
+              tabindex="0"
+              role="button"
+              aria-label="Temporal Lobe: Hearing, language comprehension, and memory"
+              aria-pressed="false"
+              d="M 155 262 L 225 232 L 395 235 L 395 295 C 335 322, 220 325, 165 295 C 150 285, 148 272, 155 262 Z"
+            />
+
+            <!-- Limbic System (Inner Core Overlay) -->
+            <ellipse
+              id="svg-limbic"
+              class="brain-region"
+              data-region="limbic"
+              tabindex="0"
+              role="button"
+              aria-label="Limbic System: Emotion regulation, motivation, and memory formation"
+              aria-pressed="false"
+              cx="285"
+              cy="215"
+              rx="62"
+              ry="34"
+            />
+
+            <!-- Cerebellum -->
+            <path
+              id="svg-cerebellum"
+              class="brain-region"
+              data-region="cerebellum"
+              tabindex="0"
+              role="button"
+              aria-label="Cerebellum: Balance, coordination, and fine motor timing"
+              aria-pressed="false"
+              d="M 358 312 L 468 312 C 472 358, 422 388, 362 375 C 348 360, 348 330, 358 312 Z"
+            />
+
+            <!-- Static Non-Interactive Region Labels -->
+            <g class="svg-labels" aria-hidden="true">
+              <text x="175" y="155">Frontal</text>
+              <text x="365" y="135">Parietal</text>
+              <text x="455" y="245">Occipital</text>
+              <text x="265" y="285">Temporal</text>
+              <text x="285" y="220">Limbic</text>
+              <text x="412" y="348">Cerebellum</text>
+            </g>
+          </svg>
+        </div>
+
+        <p class="map-caption">
+          Tip: Active regions are highlighted with a solid dark border and elevated fill contrast.
+        </p>
+      </section>
+
+      <!-- Dynamic Information Panel -->
+      <aside class="info-card" aria-labelledby="detail-title">
+        <!-- Screen Reader Polite Announcement -->
+        <div id="sr-status" class="visually-hidden" aria-live="polite"></div>
+
+        <span id="detail-badge" class="badge">Brain Region</span>
+        <h2 id="detail-title">Frontal Lobe</h2>
+        <p id="detail-summary" class="detail-summary">
+          Located at the front of the brain, the frontal lobe acts as your executive control center—managing planning, focus, impulse control, and voluntary movement.
+        </p>
+
+        <div class="detail-block">
+          <h3 id="list-heading">Core Functions</h3>
+          <ul id="detail-list" class="detail-list">
+            <li>Decision-making, problem-solving, and task switching</li>
+            <li>Sustained attention and working memory</li>
+            <li>Voluntary motor control via the primary motor cortex</li>
+          </ul>
+        </div>
+
+        <div class="detail-block example-box">
+          <h3>In Everyday Life</h3>
+          <p id="detail-example">
+            Deciding which assignment to tackle first, resisting the urge to check your phone, and typing notes on a keyboard.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>NeuroAtlas &bull; SI 338 Final Project &bull; Built with semantic HTML, responsive CSS Grid, and accessible SVG controls.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

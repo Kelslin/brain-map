@@ -1,0 +1,414 @@
+
+:root {
+  --bg-page: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1EDE6;
+  --text-primary: #232629;
+  --text-secondary: #4A5056;
+  --border-subtle: #D5CFC4;
+  --border-strong: #232629;
+
+  /* Focus & Interactive Accent (Calm Deep Slate Blue — 7.2:1 contrast) */
+  --accent-primary: #2B547E;
+  --accent-soft: #E3ECF5;
+  --focus-ring: #1D3B58;
+
+  /* Muted Anatomical Region Fills (Low saturation, distinct luminance) */
+  --fill-frontal: #D8E4EE;
+  --fill-parietal: #DCE8DF;
+  --fill-temporal: #EFE3D2;
+  --fill-occipital: #E4DFEC;
+  --fill-limbic: #F0D9D9;
+  --fill-cerebellum: #DFECEB;
+
+  /* Active State Fills (Clearer tint + thick stroke for non-color redundancy) */
+  --fill-active: #BFD7EA;
+  --fill-dimmed: #F3F1EC;
+
+  --radius-md: 10px;
+  --radius-pill: 999px;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Strictly disable auto-motion and smooth-scroll disorientation */
+html {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+/* Screen-reader only utility */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}
+
+
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.25rem 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0.2rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.btn-secondary {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-strong);
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-soft);
+}
+
+.about-drawer {
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.25rem 0;
+}
+
+.about-drawer h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.keyboard-guide {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+
+.mode-controls {
+  margin-top: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 0.75rem;
+}
+
+.tab-btn {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 2px solid transparent;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.tab-btn[aria-selected="true"] {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.instruction-text {
+  margin: 1rem 0 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pill-btn {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-subtle);
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+}
+
+.pill-btn[aria-pressed="true"] {
+  background-color: var(--accent-soft);
+  border: 2px solid var(--accent-primary);
+  color: var(--focus-ring);
+  font-weight: 700;
+}
+
+
+.explorer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 860px) {
+  .explorer-grid {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+}
+
+.map-card,
+.info-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+}
+
+.map-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.map-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.btn-text {
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.35rem 0.75rem;
+  color: var(--accent-primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.btn-text:hover {
+  background-color: var(--accent-soft);
+}
+
+
+.svg-wrapper {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.brain-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.brain-stem {
+  fill: #E6E1D8;
+  stroke: #7A756D;
+  stroke-width: 2;
+}
+
+.brain-region {
+  stroke: #4A5056;
+  stroke-width: 2.2;
+  cursor: pointer;
+}
+
+#svg-frontal { fill: var(--fill-frontal); }
+#svg-parietal { fill: var(--fill-parietal); }
+#svg-temporal { fill: var(--fill-temporal); }
+#svg-occipital { fill: var(--fill-occipital); }
+#svg-limbic { fill: var(--fill-limbic); }
+#svg-cerebellum { fill: var(--fill-cerebellum); }
+
+.brain-region:hover {
+  stroke: var(--accent-primary);
+  stroke-width: 3.5;
+}
+
+.brain-region:focus-visible {
+  outline: none;
+  stroke: var(--focus-ring);
+  stroke-width: 4.5;
+  stroke-dasharray: 6 3;
+}
+
+/* Selected / Active Region State */
+.brain-region.is-active {
+  fill: var(--fill-active);
+  stroke: var(--focus-ring);
+  stroke-width: 4;
+}
+
+/* Dimmed Inactive Regions during Scenario Mode */
+.brain-region.is-dimmed {
+  fill: var(--fill-dimmed);
+  stroke: #B8B2A6;
+  stroke-width: 1.5;
+}
+
+.svg-labels text {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--text-primary);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.map-caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+
+.badge {
+  display: inline-block;
+  background-color: var(--accent-soft);
+  color: var(--focus-ring);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-primary);
+}
+
+#detail-title {
+  margin: 0.6rem 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.detail-summary {
+  margin: 0 0 1.1rem;
+  color: var(--text-primary);
+}
+
+.detail-block {
+  margin-top: 1.1rem;
+}
+
+.detail-block h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+}
+
+.detail-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.detail-list li {
+  margin-bottom: 0.35rem;
+}
+
+.example-box {
+  background-color: var(--bg-subtle);
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--accent-primary);
+}
+
+.example-box p {
+  margin: 0;
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+}
