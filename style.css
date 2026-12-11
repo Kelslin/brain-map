@@ -412,3 +412,126 @@ h1 {
   font-size: 0.9rem;
   text-align: center;
 }
+
+.info-card {
+  border-top: 8px solid var(--region-accent, var(--fill-frontal));
+}
+
+.info-card[data-active-region="frontal"] {
+  --region-accent: var(--fill-frontal);
+  --region-border: #3B6998;
+}
+
+.info-card[data-active-region="parietal"] {
+  --region-accent: var(--fill-parietal);
+  --region-border: #3E6B4C;
+}
+
+.info-card[data-active-region="temporal"] {
+  --region-accent: var(--fill-temporal);
+  --region-border: #8A5A2B;
+}
+
+.info-card[data-active-region="occipital"] {
+  --region-accent: var(--fill-occipital);
+  --region-border: #5E4B8B;
+}
+
+.info-card[data-active-region="limbic"] {
+  --region-accent: var(--fill-limbic);
+  --region-border: #8F3D3D;
+}
+
+.info-card[data-active-region="cerebellum"] {
+  --region-accent: var(--fill-cerebellum);
+  --region-border: #2F6F6D;
+}
+
+.info-card[data-active-region="scenario"] {
+  --region-accent: var(--accent-soft);
+  --region-border: var(--accent-primary);
+}
+
+.info-card .badge {
+  background-color: var(--region-accent, var(--accent-soft));
+  border-color: var(--region-border, var(--accent-primary));
+  color: var(--text-primary);
+}
+
+.info-card .example-box {
+  border-left-color: var(--region-border, var(--accent-primary));
+}
+
+/* Color-matched pills shown in the right panel during Everyday Scenarios */
+.scenario-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.region-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-strong);
+}
+
+.region-chip[data-chip-region="frontal"] { background-color: var(--fill-frontal); }
+.region-chip[data-chip-region="parietal"] { background-color: var(--fill-parietal); }
+.region-chip[data-chip-region="temporal"] { background-color: var(--fill-temporal); }
+.region-chip[data-chip-region="occipital"] { background-color: var(--fill-occipital); }
+.region-chip[data-chip-region="limbic"] { background-color: var(--fill-limbic); }
+.region-chip[data-chip-region="cerebellum"] { background-color: var(--fill-cerebellum); }
+
+/* ==========================================================================
+   10. Why It Matters & Project Inspiration Section
+   ========================================================================== */
+.context-section {
+  margin-top: 2rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+}
+
+.context-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.context-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 760px) {
+  .context-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.context-card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+}
+
+.context-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.context-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}

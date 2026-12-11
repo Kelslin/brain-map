@@ -145,6 +145,9 @@ const detailList = document.getElementById("detail-list");
 const detailExample = document.getElementById("detail-example");
 const srStatus = document.getElementById("sr-status");
 
+const infoCard = document.getElementById("info-card");
+const scenarioTags = document.getElementById("scenario-tags");
+
 const aboutBtn = document.getElementById("about-btn");
 const aboutPanel = document.getElementById("about-panel");
 const resetBtn = document.getElementById("reset-btn");
@@ -170,8 +173,11 @@ function selectRegion(regionKey, announce = true) {
   // Clear Scenario Pills
   scenarioPills.forEach((btn) => btn.setAttribute("aria-pressed", "false"));
 
-  // Update Detail Panel
-  detailBadge.textContent = "Brain Region";
+  // Update Detail Panel & Match Active Region Color
+  infoCard.dataset.activeRegion = regionKey;
+  scenarioTags.hidden = true;
+  scenarioTags.innerHTML = "";
+  detailBadge.textContent = `Brain Region • ${data.name}`;
   detailTitle.textContent = data.name;
   detailSummary.textContent = data.summary;
   listHeading.textContent = "Core Functions";
@@ -204,7 +210,12 @@ function selectScenario(scenarioKey) {
   // Clear Single Region Pills
   regionPills.forEach((btn) => btn.setAttribute("aria-pressed", "false"));
 
-  // Update Detail Panel
+  // Update Detail Panel & Render Color-Matched Region Chips
+  infoCard.dataset.activeRegion = "scenario";
+  scenarioTags.hidden = false;
+  scenarioTags.innerHTML = data.regions
+    .map((key) => `<span class="region-chip" data-chip-region="${key}">${REGION_DATA[key].name}</span>`)
+    .join("");
   detailBadge.textContent = `Everyday Activity (${data.regions.length} Active Regions)`;
   detailTitle.textContent = data.name;
   detailSummary.textContent = data.summary;

@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NeuroAtlas | Interactive Brain Region & Function Explorer</title>
+  <title>Brain-Map | Interactive Brain Region & Function Explorer</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B547E'/%3E%3Cpath d='M16 36c-2-12 7-22 20-22 11 0 18 7 18 16 0 7-4 12-10 14l-2 6h-8l-2-6c-8 0-14-3-16-8z' fill='%23D8E4EE'/%3E%3C/svg%3E">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -12,7 +13,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <div>
-        <h1>NeuroAtlas</h1>
+        <h1>Brain-Map</h1>
         <p class="subtitle">A calm, interactive guide to brain regions and everyday human experiences.</p>
       </div>
       <button type="button" id="about-btn" class="btn-secondary" aria-expanded="false" aria-controls="about-panel">
@@ -21,11 +22,11 @@
     </div>
   </header>
 
-  <section id="about-panel" class="about-drawer" hidden aria-label="About NeuroAtlas">
+  <section id="about-panel" class="about-drawer" hidden aria-label="About Brain-Map">
     <div class="container">
       <h2>About This Project</h2>
       <p>
-        NeuroAtlas is designed for calm, self-paced exploration. It avoids automatic animations, uses muted, low-glare colors to reduce visual fatigue, and supports full keyboard navigation.
+        Brain-Map is designed for calm, self-paced exploration. It avoids automatic animations, uses muted, low-glare colors to reduce visual fatigue, and supports full keyboard navigation.
       </p>
       <ul class="keyboard-guide">
         <li><strong>Tab / Shift + Tab:</strong> Move between controls, brain regions, and scenario buttons.</li>
@@ -217,7 +218,11 @@
       </section>
 
       <!-- Dynamic Information Panel -->
-      <aside class="info-card" aria-labelledby="detail-title">
+      <aside id="info-card" class="info-card" data-active-region="frontal" aria-labelledby="detail-title">
+        <!-- Screen Reader Polite Announcement -->
+        <div id="sr-status" class="visually-hidden" aria-live="polite"></div>
+
+        <span id="detail-badge" class="badge">Brain Region &bull; Frontal Lobe</span>
         <!-- Screen Reader Polite Announcement -->
         <div id="sr-status" class="visually-hidden" aria-live="polite"></div>
 
@@ -226,6 +231,8 @@
         <p id="detail-summary" class="detail-summary">
           Located at the front of the brain, the frontal lobe acts as your executive control center—managing planning, focus, impulse control, and voluntary movement.
         </p>
+
+        <div id="scenario-tags" class="scenario-tags" aria-label="Active brain regions in this scenario" hidden></div>
 
         <div class="detail-block">
           <h3 id="list-heading">Core Functions</h3>
@@ -244,11 +251,29 @@
         </div>
       </aside>
     </div>
+  <!-- Why It Matters & Project Inspiration Section -->
+    <section class="context-section" aria-labelledby="context-heading">
+      <h2 id="context-heading">Why Understanding the Brain Matters</h2>
+      <div class="context-grid">
+        <article class="context-card">
+          <h3>Connecting Anatomy to Daily Life</h3>
+          <p>
+            Neuroscience is often taught through dense terminology and static textbook diagrams. Understanding how everyday experiences—like test anxiety, learning a language, or playing music—rely on coordinated brain networks helps demystify our own cognitive habits, emotional responses, and sensory processing.
+          </p>
+        </article>
+        <article class="context-card">
+          <h3>Project Inspiration</h3>
+          <p>
+            Brain-Map was inspired by a desire to make brain exploration approachable, visual, and sensory-friendly. By pairing an interactive vector map with low-glare colors, zero automatic motion, and full keyboard navigation, this project bridges neuroscience curiosity with inclusive web design.
+          </p>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>NeuroAtlas &bull; SI 338 Final Project &bull; Built with semantic HTML, responsive CSS Grid, and accessible SVG controls.</p>
+      <p>Brain-Map &bull; SI 338 Final Project &bull; Built with semantic HTML, responsive CSS Grid, and accessible SVG controls.</p>
     </div>
   </footer>
 
